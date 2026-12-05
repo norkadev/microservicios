@@ -1,0 +1,117 @@
+services:
+  config-server:
+    build:
+      context: ..
+      dockerfile: ../config-server/Dockerfile
+    environment:
+      SERVER_PORT: 8888
+      CONFIG_REPO_URI: file:/config-repo/
+    volumes:
+      - ./config-repo:/config-repo:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8888/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    networks:
+      - resilience
+
+  eureka-server:
+    build:
+      context: ..
+      dockerfile: ../eureka-server/Dockerfile
+    environment:
+      SERVER_PORT: 8761
+      CONFIG_SERVER_URI: http://config-server:8888
+      EUREKA_INSTANCE_HOSTNAME: eureka-server
+    depends_on:
+      config-server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8761/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 45s
+    networks:
+      - resilience
+
+  inventory-service:
+    build:
+      context: ..
+      dockerfile: ../inventory-service/Dockerfile
+    environment:
+      SERVER_PORT: 8082
+      CONFIG_SERVER_URI: http://config-server:8888
+      EUREKA_SERVER_URI: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: inventory-service
+    depends_on:
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8082/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 45s
+    networks:
+      - resilience
+
+  order-service:
+    build:
+      context: ..
+      dockerfile: ../order-service/Dockerfile
+    environment:
+      SERVER_PORT: 8081
+      CONFIG_SERVER_URI: http://config-server:8888
+      EUREKA_SERVER_URI: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: order-service
+    depends_on:
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8081/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 45s
+    networks:
+      - resilience
+
+  api-gateway:
+    build:
+      context: ..
+      dockerfile: ../api-gateway/Dockerfile
+    environment:
+      SERVER_PORT: 8080
+      CONFIG_SERVER_URI: http://config-server:8888
+      EUREKA_SERVER_URI: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: api-gateway
+    depends_on:
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      inventory-service:
+        condition: service_healthy
+      order-service:
+        condition: service_healthy
+    ports:
+      - "${GATEWAY_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 45s
+    networks:
+      - resilience
+
+networks:
+  resilience:
+    driver: bridge

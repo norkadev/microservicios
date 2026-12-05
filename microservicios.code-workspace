@@ -1,0 +1,15 @@
+{
+	"folders": [
+		{ "name": "api-gateway", "path": "api-gateway" },
+		{ "name": "config-server", "path": "config-server" },
+		{ "name": "eureka-server", "path": "eureka-server" },
+		{ "name": "docker-compose", "path": "docker-compose" },
+		{ "name": "config-repo", "path": "config-repo" },
+		{ "name": "catalog-service", "path": "catalog-service" },
+		{ "name": "order-service", "path": "order-service" },
+		{ "name": "inventory-service", "path": "inventory-service" }
+	],
+	"settings": {
+		"java.configuration.updateBuildConfiguration": "interactive",
+	},
+}

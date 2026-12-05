@@ -1,0 +1,17 @@
+{
+	"java.configuration.updateBuildConfiguration": "automatic",
+	"amqp-manager.connections": [
+		{
+			"id": "29521dc2-a555-4624-be42-2b19e9e526ee",
+			"name": "local",
+			"managementUrl": "http://localhost:15672",
+			"amqpUrl": "amqp://localhost:5672",
+			"vhost": "/",
+			"username": "guest",
+			"tls": false,
+			"timeoutMs": 10000,
+			"rejectUnauthorized": false,
+			"password": "guest"
+		}
+	]
+}

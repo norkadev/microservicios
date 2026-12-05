@@ -1,0 +1,55 @@
+// 1. Ver todos los índices y confirmar que 'products' tiene 300 docs
+GET /_cat/indices?v
+
+// 2. Ver el conteo exacto de productos indexados
+GET /products/_count
+
+// 3. Ver los primeros documentos guardados en Elasticsearch
+GET /products/_search
+{
+  "size": 5
+}
+
+### 2. Búsqueda con error tipográfico y filtro de precio
+GET http://localhost:9200/products/_search
+Content-Type: application/json
+
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match": {
+            "name": {
+              "query": "jcket",
+              "fuzziness": "AUTO"
+            }
+          }
+        }
+      ],
+      "filter": [
+        { "term": { "category": "Men's Clothing" } },
+        { "range": { "price": { "lte": 200 } } }
+      ]
+    }
+  }
+}
+
+### 3. Agrupación (conteo de productos por categoría)
+GET http://localhost:9200/products/_search
+Content-Type: application/json
+
+{
+  "size": 0,
+  "aggs": {
+    "por_categoria": {
+      "terms": {
+        "field": "category",
+        "size": 10
+      }
+    }
+  }
+}
+
+//Reiniciar el indice
+DELETE /products

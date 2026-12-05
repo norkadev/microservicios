@@ -1,0 +1,41 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: api-gateway
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URI:http://localhost:8888}
+
+eureka:
+  instance:
+    preferIpAddress: true
+  client:
+    registerWithEureka: true
+    fetchRegistry: true
+    serviceUrl:
+      defaultZone: "http://localhost:8761/eureka/"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+logging:
+  pattern:
+    console: ${CONSOLE_LOG_PATTERN:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %cyan(%msg%n)}
+
+resilience4j.circuitbreaker:
+  configs:
+    default:
+      # ventana de 10 llamadas
+      slidingWindowSize: 10
+      # dos llamadas permitidas en half-open
+      permittedNumberOfCallsInHalfOpenState: 2
+      # umbral de fallos del 50 %
+      failureRateThreshold: 50
+      # espera de 10 segundos en estado abierto
+      waitDurationInOpenState: 10000

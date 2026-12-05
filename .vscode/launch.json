@@ -1,0 +1,104 @@
+{
+	"configurations": [
+		{
+			"type": "java",
+			"name": "Spring Boot-ConfigServerApplication<config-server>",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"mainClass": "com.norkadev.resilience.configserver.ConfigServerApplication",
+			"projectName": "config-server",
+			"args": "",
+			"envFile": "${workspaceFolder}/.env"
+		},
+		{
+			"type": "java",
+			"name": "Spring Boot-EurekaServerApplication<eureka-server>",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"mainClass": "com.norkadev.resilience.eurekaserver.EurekaServerApplication",
+			"projectName": "eureka-server",
+			"args": "",
+			"envFile": "${workspaceFolder}/.env"
+		},
+		{
+			"type": "java",
+			"name": "Spring Boot-ApiGatewayApplication<api-gateway>",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"mainClass": "com.norkadev.ApiGatewayApplication",
+			"projectName": "api-gateway",
+			"args": "",
+			"envFile": "${workspaceFolder}/.env"
+		},
+		{
+			"type": "java",
+			"name": "Spring Boot-OrderServiceApplication<order-service>",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"mainClass": "com.norkadev.resilience.order.OrderServiceApplication",
+			"projectName": "order-service",
+			"args": "",
+			"envFile": "${workspaceFolder}/.env"
+		},
+		{
+			"type": "java",
+			"name": "Spring Boot-InventoryServiceApplication<inventory-service>",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"mainClass": "com.norkadev.resilience.inventory.InventoryServiceApplication",
+			"projectName": "inventory-service",
+			"args": "",
+			"envFile": "${workspaceFolder}/.env"
+		},
+		{
+			"type": "java",
+			"name": "Spring Boot-ConfigServerApplication<com.norkadev-config-server>",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"mainClass": "com.norkadev.resilience.configserver.ConfigServerApplication",
+			"projectName": "com.norkadev-config-server",
+			"args": "",
+			"envFile": "${workspaceFolder}/.env"
+		},
+		{
+			"type": "java",
+			"name": "Spring Boot-ApiGatewayApplication<com.norkadev-gatewayserver>",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"mainClass": "com.norkadev.ApiGatewayApplication",
+			"projectName": "com.norkadev-gatewayserver",
+			"args": "",
+			"envFile": "${workspaceFolder}/.env"
+		},
+		{
+			"type": "java",
+			"name": "Spring Boot-OrderServiceApplication<com.norkadev-order-service>",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"mainClass": "com.norkadev.resilience.order.OrderServiceApplication",
+			"projectName": "com.norkadev-order-service",
+			"args": "",
+			"envFile": "${workspaceFolder}/.env"
+		},
+		{
+			"type": "java",
+			"name": "Spring Boot-InventoryServiceApplication<com.norkadev-inventory-service>",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"mainClass": "com.norkadev.resilience.inventory.InventoryServiceApplication",
+			"projectName": "com.norkadev-inventory-service",
+			"args": "",
+			"envFile": "${workspaceFolder}/.env"
+		},
+		{
+			"type": "java",
+			"name": "Spring Boot-CatalogServiceApplication<norkadev.com-catalog-service>",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"mainClass": "norkadev.com.catalog_service.CatalogServiceApplication",
+			"projectName": "norkadev.com-catalog-service",
+			"args": "",
+			"envFile": "${workspaceFolder}/.env"
+		}
+	]
+}
